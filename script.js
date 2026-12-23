@@ -186,6 +186,87 @@ function updateClock() {
 
   renderSchedule();
 }
+// ===== VIRTUAL PIXEL CAT =====
+
+const pet = document.getElementById("pixelCat");
+const petMessage = document.getElementById("petMessage");
+
+const petTalk = {
+  normal: [
+    "วันนี้มีเรียนอีกแล้วเหรอ...",
+    "อย่าลืมกินข้าวด้วยนะ",
+    "เรากำลังเฝ้าเว็บให้อยู่",
+    "มีการบ้านก็อย่าดองนะ!",
+    "เหมียว~"
+  ],
+  happy: [
+    "วันนี้อารมณ์ดีจัง! ✨",
+    "แบตยังเยอะ ชีวิตยังสดใส!",
+    "ไปเรียนกันเถอะ!",
+    "เหมียวววว!"
+  ],
+  tired: [
+    "แบตจะหมดแล้ว... เหมือนเราเลย",
+    "ขอพักแป๊บนึงนะ",
+    "ชาร์จแบตด้วยสิ!",
+    "วันนี้เหนื่อยจัง..."
+  ],
+  sleep: [
+    "Zzz... อย่าปลุกนะ",
+    "ดึกแล้ว ไปนอนได้แล้ว",
+    "ราตรีสวัสดิ์...",
+    "ขอนอนก่อนนะ..."
+  ]
+};
+
+let currentMood = "normal";
+
+function updatePetMood() {
+  const hour = new Date().getHours();
+
+  if (hour >= 23 || hour < 6) {
+    currentMood = "sleep";
+  } else {
+    currentMood = "normal";
+  }
+}
+
+function petSpeak() {
+  const messages = petTalk[currentMood];
+  const randomIndex = Math.floor(Math.random() * messages.length);
+
+  petMessage.textContent = messages[randomIndex];
+}
+
+pet.addEventListener("click", petSpeak);
+
+// ตรวจสอบอารมณ์ตามเวลา
+updatePetMood();
+setInterval(updatePetMood, 60000);
+
+// ทดลองอ่านระดับแบตเตอรี่
+if ("getBattery" in navigator) {
+  navigator.getBattery().then(battery => {
+
+    function checkBattery() {
+      if (currentMood === "sleep") return;
+
+      if (battery.level <= 0.20) {
+        currentMood = "tired";
+      } else if (battery.level >= 0.80) {
+        currentMood = "happy";
+      } else {
+        currentMood = "normal";
+      }
+    }
+
+    checkBattery();
+
+    battery.addEventListener("levelchange", checkBattery);
+    battery.addEventListener("chargingchange", checkBattery);
+
+  }).catch(() => {});
+}
 
 createDayButtons();
 updateClock();
