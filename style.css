@@ -1,0 +1,194 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6f8;
+  color: #20242c;
+  min-height: 100vh;
+  padding: 25px 16px;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand, .semester, .small-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #858b96;
+}
+
+.semester {
+  background: white;
+  padding: 8px 12px;
+  border-radius: 20px;
+}
+
+.hero {
+  margin: 38px 0 25px;
+}
+
+.eyebrow {
+  color: #9298a3;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #858b96;
+  font-size: 14px;
+}
+
+.today-card {
+  background: #20242c;
+  color: white;
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.today-card .small-label {
+  color: #b5bac4;
+}
+
+.today-card h2 {
+  margin: 10px 0 5px;
+  font-size: 23px;
+}
+
+.today-card p {
+  color: #b5bac4;
+  font-size: 12px;
+}
+
+.clock {
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.day-section, .schedule-section {
+  margin-top: 30px;
+}
+
+h3 {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.day-btn {
+  border: 1px solid #e4e6eb;
+  background: white;
+  border-radius: 12px;
+  padding: 13px 4px;
+  font-size: 14px;
+  color: #555c68;
+  cursor: pointer;
+}
+
+.day-btn.active {
+  background: #20242c;
+  color: white;
+  border-color: #20242c;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.period {
+  background: white;
+  border: 1px solid #e8eaf0;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.period.current {
+  border: 2px solid #20242c;
+  background: #f0f1f4;
+}
+
+.period-time {
+  min-width: 94px;
+  font-size: 12px;
+  color: #858b96;
+}
+
+.period-info {
+  flex: 1;
+}
+
+.period-info strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.period-info p {
+  font-size: 12px;
+  color: #858b96;
+  line-height: 1.6;
+}
+
+.status {
+  font-size: 10px;
+  background: #20242c;
+  color: white;
+  padding: 5px 8px;
+  border-radius: 20px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 40px;
+  color: #a0a5ae;
+  font-size: 10px;
+  line-height: 2;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 380px) {
+  .period {
+    gap: 8px;
+    padding: 12px 9px;
+  }
+
+  .period-time {
+    min-width: 82px;
+    font-size: 10px;
+  }
+
+  .clock {
+    font-size: 22px;
+  }
+}
