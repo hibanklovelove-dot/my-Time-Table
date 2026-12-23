@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>My Timetable | NFC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <span class="brand">NFC SMART CARD / 02</span>
+      <span class="semester">2/2569</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">MY SCHOOL</p>
+      <h1>ตารางเรียน</h1>
+      <p class="subtitle">ชั้นมัธยมศึกษาปีที่ 5/1 · ห้อง 846</p>
+    </section>
+
+    <section class="today-card">
+      <div>
+        <span class="small-label">TODAY</span>
+        <h2 id="todayName">วันจันทร์</h2>
+        <p id="currentDate">กำลังโหลดวันที่...</p>
+      </div>
+      <div class="clock" id="clock">--:--</div>
+    </section>
+
+    <section class="day-section">
+      <h3>เลือกวันเรียน</h3>
+      <div class="days" id="dayButtons"></div>
+    </section>
+
+    <section class="schedule-section">
+      <div class="section-heading">
+        <h3 id="scheduleTitle">ตารางวันจันทร์</h3>
+        <span class="small-label">CLASS SCHEDULE</span>
+      </div>
+
+      <div id="scheduleList"></div>
+    </section>
+
+    <footer>
+      <p>NFC TIMETABLE SYSTEM</p>
+      <p>ตารางเรียนภาคเรียนที่ 2/2569</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
